@@ -1,19 +1,24 @@
 data "aws_ami" "os_image" {
-  owners = ["099720109477"]
+  owners      = ["099720109477"]
   most_recent = true
   filter {
     name   = "state"
     values = ["available"]
   }
   filter {
-    name = "name"
+    name   = "name"
     values = ["ubuntu/images/hvm-ssd/*amd64*"]
   }
 }
 
+resource "tls_private_key" "ssh_key" {
+  algorithm = "RSA"
+  rsa_bits  = 4096
+}
+
 resource "aws_key_pair" "deployer" {
   key_name   = "terra-automate-key"
-  public_key = file("terra-key.pub")
+  public_key = tls_private_key.ssh_key.public_key_openssh
 }
 
 resource "aws_default_vpc" "default" {
@@ -63,21 +68,21 @@ resource "aws_security_group" "allow_user_to_connect" {
 
 resource "aws_instance" "testinstance" {
   ami             = data.aws_ami.os_image.id
-  instance_type   = var.my_enviroment == "prd" ? "t2.medium" : "t2.micro"  
+  instance_type   = var.my_enviroment == "prd" ? "t2.medium" : "t2.micro"
   key_name        = aws_key_pair.deployer.key_name
   security_groups = [aws_security_group.allow_user_to_connect.name]
-  user_data = file("${path.module}/script.sh")
+  user_data       = file("${path.module}/script.sh")
   tags = {
     Name = "Terra-Automate"
   }
   root_block_device {
-    volume_size = 10 
+    volume_size = 10
     volume_type = "gp3"
   }
   connection {
     type        = "ssh"
     user        = "ubuntu"
-    private_key = file("terra-key")
+    private_key = tls_private_key.ssh_key.private_key_pem
     host        = self.public_ip
   }
 
