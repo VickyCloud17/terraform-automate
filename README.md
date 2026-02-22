@@ -150,18 +150,20 @@ terraform apply 2>&1 | tee debug.log  # Save logs
 
 ---
 
-## Projects
+## Project Structure
 
-### Terraform with Ansible
-[Get it here](https://github.com/LondheShubham153/terraform-ansible-multi-env)
+This project demonstrates practical Terraform configurations for:
+- **EC2 Instances**: Manual provisioning with SSH key generation
+- **S3 Buckets**: Cloud storage with bucket configurations
+- **DynamoDB Tables**: NoSQL database setup
+- **AWS Modules**: Reusable infrastructure components
+- **EKS**: Kubernetes cluster infrastructure
 
-### Terraform with GitHub
-[Get it here](https://github.com/Amitabh-DevOps/online_shop/tree/github-action/.github/workflows)
+### Key Features
+- Automated SSH key generation using TLS provider
+- Remote provisioning with EC2 instances
+- Infrastructure-as-Code best practices
+- Modular resource organization
 
-### Terraform to EKS
-[Get it here](https://github.com/DevMadhup/Springboot-BankApp/tree/DevOps/Terraform/EKS-Deployment)
-
-## **Final Thoughts**
-This README covers all the Terraform commands needed for your **"Terraform in One Shot"** video. Let me know if you need modifications or extra details! 🚀
 
 
